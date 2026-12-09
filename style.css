@@ -290,3 +290,10 @@ ul.menu b{color:var(--gold);font-weight:400;white-space:nowrap}
 .cancel-card .cancel-go{margin-top:6px}
 .cancel-card .cancel-go[disabled]{opacity:.6}
 .cancel-card .cancel-msg{font-size:15px;line-height:1.9}
+
+/* 12/9 予約欄：スマホで文字と枠線が重なるのを直す。
+   元の枠は「絵を板の高さに合わせて引き伸ばす」ので、縦に長い予約欄だと上下の線の位置が端末ごとにずれ、
+   見出しや下の注意書きにかぶった。四隅は引き伸ばさず、辺だけを伸ばす絵（frame9.svg）に替える */
+#reserve .board::before{background:none;border:40px solid transparent;border-image:url(images/frame9.svg) 40 / 40px stretch}
+#reserve .board{padding-top:60px;padding-bottom:60px}
+@media (max-width:519px){#reserve .board{padding-bottom:60px}}
